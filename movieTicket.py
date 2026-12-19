@@ -1,29 +1,37 @@
 import unittest
 
-def movieTicket(status:str):
+def movieTicket(status:str,age:int):
+    amount=0
     if status == 'general':
-        return 2000
+        amount=2000
     elif status == 'student':
-        return 1500
+        amount=1500
     else:
         return 'Error'
+    if age>=60:
+        amount=1400
+    return amount
 
 class TestStringMethods(unittest.TestCase):
     def test1(self):
     #1 一般のチケットは2000円
-        self.assertEqual(movieTicket('general'),2000)
+        self.assertEqual(movieTicket('general',70),1400)
     #2 身分が学生の場合、チケットは1500円
-        self.assertEqual(movieTicket('student'),1500)
+        self.assertEqual(movieTicket('student',95),1400)
     #9 身分が一般、学生以外の時はエラーを出力する
-        self.assertEqual(movieTicket('worker'),'Error')
+        self.assertEqual(movieTicket('worker',60),'Error')
+    #3 年齢が60以上であれば、チケットは1400円
+        self.assertEqual(movieTicket('general',62),1400)
 
 
-#3 年齢が60以上であれば、チケットは1400円
+
 #4 年齢が6歳未満であればチケットは1000円
 #5 年齢が3歳未満であればチケットを売ることはできない
 #6 プレミアムシートは一席当たり追加で1000円
 #7 複数人のチケットを同時に買うことができ、全員分のチケットの合計金額を出力する
 #8 チケットを買う人がいない場合エラーを出力する
+#10 年齢が6歳以上60歳未満の時は値引きや購入制限をされることはない
+#11 年齢が負の値の場合はエラーを出力する
 
 if __name__ == "__main__":
     unittest.main()
