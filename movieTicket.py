@@ -39,8 +39,13 @@ class TestStringMethods(unittest.TestCase):
     #8 チケットを買う人がいない場合エラーを出力する
         a=[]
         self.assertEqual(movieTicket(a),'empty input')
-
-#12 一枚でもエラーを含む入力や購入不可な入力があった場合、そのエラーメッセージを表示する
+    #12 一枚でもエラーを含む入力や購入不可な入力があった場合、そのエラーメッセージを表示する
+        c=[('general',50,False),('worker',20,True)]
+        self.assertEqual(movieTicket(c),'status error')
+        d=[('general',50,False),('general',2,True),('general',50,True)]
+        self.assertEqual(movieTicket(d),'cannot sell')
+        e=[('general',50,False),('general',-9,True),('general',50,True),('general',50,True)]
+        self.assertEqual(movieTicket(e),'age error')
 
 if __name__ == "__main__":
     unittest.main()
