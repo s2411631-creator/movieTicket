@@ -10,6 +10,8 @@ def movieTicket(status:str,age:int):
         return 'Error'
     if age>=60:
         amount=1400
+    elif age<6:
+        amount=1000
     return amount
 
 class TestStringMethods(unittest.TestCase):
@@ -17,15 +19,14 @@ class TestStringMethods(unittest.TestCase):
     #1 一般のチケットは2000円
         self.assertEqual(movieTicket('general',70),1400)
     #2 身分が学生の場合、チケットは1500円
-        self.assertEqual(movieTicket('student',95),1400)
+        self.assertEqual(movieTicket('student',3),1000)
     #9 身分が一般、学生以外の時はエラーを出力する
-        self.assertEqual(movieTicket('worker',60),'Error')
+        self.assertEqual(movieTicket('worker',4),'Error')
     #3 年齢が60以上であれば、チケットは1400円
         self.assertEqual(movieTicket('general',62),1400)
+    #4 年齢が6歳未満であればチケットは1000円
+        self.assertEqual(movieTicket('general',5),1000)
 
-
-
-#4 年齢が6歳未満であればチケットは1000円
 #5 年齢が3歳未満であればチケットを売ることはできない
 #6 プレミアムシートは一席当たり追加で1000円
 #7 複数人のチケットを同時に買うことができ、全員分のチケットの合計金額を出力する
