@@ -1,0 +1,1 @@
+movieTicket.pyにコード本体、test_list.txtにカバーしたいシナリオテストのリストを書いています。
